@@ -69,7 +69,21 @@ router.post("/logout", logoutUser);
 
 router.put("/change-password", authenticate, changePassword);
 
-router.post("/profile-image", authenticate, upload.single("profileImage"), uploadProfileImage);
+router.post("/profile-image", authenticate, (req, res, next) => {
+    upload.single("profileImage")(req, res, (err) => {
+        if (err) {
+            const message =
+                err.code === "LIMIT_FILE_SIZE"
+                    ? "Image is too large. Maximum allowed size is 5MB."
+                    : err.message || "Failed to upload image.";
+            return res.status(400).json({
+                success: false,
+                message,
+            });
+        }
+        next();
+    });
+}, uploadProfileImage);
 
 router.put("/:id", authenticate, authorizeRoles("ADMIN"), updateUser);
 
