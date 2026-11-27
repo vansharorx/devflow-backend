@@ -173,3 +173,18 @@ exports.deleteIssue = asyncHandler(async (req, res) => {
         message: "Issue deleted successfully",
     });
 });
+
+exports.getIssueById = asyncHandler(async (req, res) => {
+    const { id } = req.params;
+
+    const issue = await findIssueById(id);
+
+    if (!issue) {
+        throw new AppError("Issue not found", 404);
+    }
+
+    res.json({
+        success: true,
+        data: issue,
+    });
+});

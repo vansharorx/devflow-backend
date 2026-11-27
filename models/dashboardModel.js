@@ -49,6 +49,7 @@ const getIssueStatus = async () => {
                 break;
 
             case "in progress":
+            case "in_progress":
                 issuesByStatus.inProgress = Number(row.count);
                 break;
 

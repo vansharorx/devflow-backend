@@ -14,6 +14,7 @@ const issueController = require("../../controllers/issueController");
 
 const {
     getIssues,
+    getIssueById,
     createIssue,
     assignIssue,
     updateIssueStatus,
@@ -38,6 +39,8 @@ router.get(
     authorizeIssueProjectMember,
     getIssueHistory
 );
+
+router.get("/:id", authenticate, getIssueById);
 
 router.post(
     "/",
